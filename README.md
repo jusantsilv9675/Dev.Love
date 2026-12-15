@@ -17,3 +17,4 @@ Aplicativo web interativo (PWA) configurado com `logo.png` na tela de carregamen
 1. Coloque todos os arquivos acima (`index.html`, `manifest.json`, `service-worker.js`, `logo.png`, `logo99.png`, `.gitignore`, `README.md`) na raiz do repositório.
 2. Envie os arquivos para o repositório no GitHub.
 3. Ative o GitHub Pages em `Settings > Pages` (branch principal e pasta `/ (root)`).
+4. ..
