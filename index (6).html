@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DEV.LOVE — Nosso Repositório</title>
+  <style>
+    :root {
+      --bg-dark: #09080c;
+      --bg-card: #1B2021;
+      --pink: #EA638C;
+      --lavender: #E4D9FF;
+      --text-muted: #9e97b0;
+      --border: rgba(228, 217, 255, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--lavender);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 84px;
+      overflow-x: hidden;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Tela de Login / Chave */
+    .auth-container {
+      width: 100%;
+      max-width: 420px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--pink);
+      padding: 10px 20px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      color: var(--pink);
+    }
+
+    .auth-title {
+      font-size: 24px;
+      color: var(--lavender);
+      margin-bottom: 10px;
+    }
+
+    .auth-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--pink);
+      color: #09080c;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      width: 100%;
+      background: var(--bg-card);
+      color: var(--lavender);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .pin-box {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 14px;
+    }
+
+    .pin-input {
+      width: 100%;
+      background: var(--bg-dark);
+      border: 1px solid var(--pink);
+      color: var(--lavender);
+      font-size: 22px;
+      letter-spacing: 8px;
+      text-align: center;
+      padding: 12px;
+      border-radius: 10px;
+      margin: 14px 0;
+      outline: none;
+    }
+
+    .error-msg {
+      color: var(--pink);
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    /* App Principal */
+    .app-shell {
+      width: 100%;
+      max-width: 520px;
+      padding: 18px 16px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 4px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      color: var(--lavender);
+    }
+
+    .brand span { color: var(--pink); }
+
+    .secret-trigger {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--pink);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--pink);
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .counter-unit {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .counter-num {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--pink);
+      display: block;
+    }
+
+    .counter-txt {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: block;
+    }
+
+    .live-clock {
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .highlight-quote {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--lavender);
+      border-left: 3px solid var(--pink);
+      padding-left: 12px;
+    }
+
+    /* Memórias */
+    .memory-item {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .memory-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      display: block;
+      background: #131617;
+    }
+
+    .memory-body {
+      padding: 14px;
+    }
+
+    .memory-date {
+      font-size: 10px;
+      color: var(--pink);
+      margin-bottom: 4px;
+    }
+
+    .memory-title {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .memory-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Notas / Cofre */
+    .note-card {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .vault-box {
+      background: linear-gradient(145deg, #1B2021, #121018);
+      border: 1px solid var(--pink);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .vault-status {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(234, 99, 140, 0.16);
+      color: var(--pink);
+      margin-bottom: 10px;
+    }
+
+    /* Quiz & Desafios */
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      color: var(--lavender);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .quiz-option.correct {
+      border-color: #4ade80;
+      background: rgba(74, 222, 128, 0.12);
+    }
+
+    .quiz-option.wrong {
+      border-color: var(--pink);
+      background: rgba(234, 99, 140, 0.12);
+    }
+
+    .challenge-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .challenge-item.done {
+      opacity: 0.65;
+      text-decoration: line-through;
+    }
+
+    /* Barra de Navegação Inferior */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #111315;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 6px;
+      z-index: 40;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--pink);
+      font-weight: bold;
+    }
+
+    /* Modal Modo Secreto */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 8, 12, 0.92);
+      z-index: 90;
+      overflow-y: auto;
+      padding: 20px 14px 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 500px;
+      background: var(--bg-card);
+      border: 1px solid var(--pink);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 11px;
+      color: var(--pink);
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    .field-group input,
+    .field-group textarea {
+      width: 100%;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      color: var(--lavender);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .field-group textarea {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .sync-badge {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA DE AUTENTICAÇÃO -->
+  <section id="authScreen" class="auth-container">
+    <div class="logo-badge">DEV.LOVE // v1.0</div>
+    <h1 class="auth-title">Nosso Repositório</h1>
+    <p class="auth-sub">Um espaço privado com nossas memórias, músicas, notas e tudo o que estamos construindo juntos.</p>
+
+    <div id="stepGoogle" style="width:100%;">
+      <button id="btnGoogleLogin" class="btn-primary">Entrar com Google</button>
+      <p id="authError" class="error-msg hidden"></p>
+    </div>
+
+    <div id="stepPin" class="pin-box hidden">
+      <div class="card-label">Verificação de Acesso</div>
+      <p style="font-size:12px; color:var(--text-muted);">Digite nossa chave numérica para desbloquear o app:</p>
+      <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" />
+      <button id="btnVerifyPin" class="btn-primary">Desbloquear Repositório</button>
+      <button id="btnLogout" class="btn-secondary">Trocar conta</button>
+      <p id="pinError" class="error-msg hidden">Chave incorreta. Tente novamente.</p>
+    </div>
+  </section>
+
+  <!-- APP PRINCIPAL -->
+  <div id="mainApp" class="app-shell hidden">
+    <header>
+      <div class="brand">DEV<span>.</span>LOVE</div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span id="syncStatus" class="sync-badge">Sincronizado</span>
+        <button id="secretHeartBtn" class="secret-trigger" title="DEV.LOVE">♥</button>
+      </div>
+    </header>
+
+    <!-- ABA 1: VISÃO GERAL -->
+    <main id="tab-home" class="tab-view">
+      <div class="card">
+        <div class="card-label" id="coupleHeaderLabel">Nossa Jornada</div>
+        <h2 id="coupleNamesDisplay" style="font-size:18px; margin-bottom:4px;">Júlia &amp; Meu Amor</h2>
+        <p id="startDateFormatted" style="font-size:11px; color:var(--text-muted);">Desde o início da nossa história</p>
+
+        <div class="counter-grid" id="counterGrid"></div>
+        <div class="live-clock" id="liveClock">Calculando cada segundo ao seu lado...</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Nosso Ponto de Partida</div>
+        <p class="highlight-quote" id="originStoryDisplay"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Trilha Sonora do Nosso Amor</div>
+        <div id="spotifyEmbedContainer"></div>
+      </div>
+    </main>
+
+    <!-- ABA 2: MEMÓRIAS -->
+    <main id="tab-memories" class="tab-view hidden">
+      <div class="card">
+        <div class="card-label">Linha do Tempo</div>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">Nossos momentos favoritos salvos no tempo.</p>
+        <div id="memoriesList"></div>
+      </div>
+    </main>
+
+    <!-- ABA 3: REPOSITÓRIO DO CORAÇÃO -->
+    <main id="tab-notes" class="tab-view hidden">
+      <div class="card">
+        <div class="card-label">Notas &amp; Declarações</div>
+        <div id="notesList"></div>
+
+        <div style="margin-top:14px;">
+          <textarea id="newNoteInput" placeholder="Escreva um recado rápido para salvar no nosso repositório..." style="width:100%; background:var(--bg-dark); border:1px solid var(--border); color:var(--lavender); padding:10px; border-radius:10px; font-size:12px; min-height:70px;"></textarea>
+          <button id="btnAddNote" class="btn-primary" style="margin-top:8px;">Adicionar Nota</button>
+        </div>
+      </div>
+
+      <!-- CARTA DE ANIVERSÁRIO DE 1 ANO -->
+      <div class="vault-box">
+        <span id="vaultBadge" class="vault-status">🔒 Cofre de 1 Ano</span>
+        <h3 style="font-size:15px; margin-bottom:8px;">Carta de Aniversário de 1 Ano</h3>
+        <div id="vaultContent" style="font-size:12px; line-height:1.65; color:var(--lavender);"></div>
+      </div>
+    </main>
+
+    <!-- ABA 4: INTERATIVO (QUIZ & DESAFIOS) -->
+    <main id="tab-play" class="tab-view hidden">
+      <div class="card">
+        <div class="card-label">Quiz do Casal</div>
+        <p id="quizQuestion" style="font-size:13px; font-weight:bold; margin-bottom:12px;"></p>
+        <div id="quizOptions"></div>
+        <p id="quizFeedback" style="font-size:11px; color:var(--pink); margin-top:8px;"></p>
+        <button id="btnNextQuiz" class="btn-secondary">Próxima pergunta</button>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Desafios &amp; Planos a Dois</div>
+        <div id="challengesList"></div>
+      </div>
+    </main>
+
+    <!-- NAVEGAÇÃO INFERIOR -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="tab-home"><span>♥</span><span>Início</span></button>
+      <button class="nav-btn" data-tab="tab-memories"><span>◈</span><span>Memórias</span></button>
+      <button class="nav-btn" data-tab="tab-notes"><span>✉</span><span>Cartas</span></button>
+      <button class="nav-btn" data-tab="tab-play"><span>✦</span><span>Nós Dois</span></button>
+    </nav>
+  </div>
+
+  <!-- MODAL: MODO DE EDIÇÃO SECRETO -->
+  <div id="secretModal" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <div>
+          <div class="card-label">Acesso Administrativo</div>
+          <h2 style="font-size:16px;">Modo de Edição Secreto</h2>
+        </div>
+        <button id="btnCloseSecret" class="btn-secondary" style="width:auto; margin:0; padding:8px 14px;">Fechar</button>
+      </div>
+
+      <div class="field-group">
+        <label>1. Nomes do Casal</label>
+        <input id="editNames" type="text" />
+      </div>
+
+      <div class="field-group">
+        <label>2. Chave Numérica de Acesso (PIN)</label>
+        <input id="editPin" type="text" inputmode="numeric" />
+      </div>
+
+      <div class="field-group">
+        <label>3. História do Nosso Início (Destaque)</label>
+        <textarea id="editOrigin"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label>4. Link da Música ou Playlist do Spotify</label>
+        <input id="editSpotify" type="text" placeholder="https://open.spotify.com/track/..." />
+      </div>
+
+      <div class="field-group">
+        <label>5. E-mails Autorizados (separados por vírgula)</label>
+        <input id="editEmails" type="text" placeholder="email1@gmail.com, email2@gmail.com" />
+      </div>
+
+      <div class="field-group">
+        <label>6. Data de Início do Relacionamento</label>
+        <input id="editStartDate" type="date" />
+      </div>
+
+      <div class="field-group">
+        <label>7. Adicionar Nova Memória (Título)</label>
+        <input id="newMemTitle" type="text" placeholder="Ex: Nosso primeiro café juntos" />
+      </div>
+
+      <div class="field-group">
+        <label>8. Data da Nova Memória</label>
+        <input id="newMemDate" type="date" />
+      </div>
+
+      <div class="field-group">
+        <label>9. Link da Foto da Memória (URL)</label>
+        <input id="newMemImg" type="text" placeholder="https://..." />
+      </div>
+
+      <div class="field-group">
+        <label>10. Descrição da Nova Memória</label>
+        <textarea id="newMemDesc" placeholder="Conte o que tornou esse momento especial..."></textarea>
+      </div>
+
+      <div class="field-group">
+        <label>11. Novo Desafio a Dois</label>
+        <input id="newChallengeInput" type="text" placeholder="Ex: Cozinhar uma receita nova juntos" />
+      </div>
+
+      <div class="field-group">
+        <label>12. Carta de Aniversário de 1 Ano (Desbloqueada automaticamente ao completar 1 ano)</label>
+        <textarea id="editOneYearLetter" style="min-height:130px;" placeholder="Escreva aqui a carta que será revelada no aniversário de 1 ano..."></textarea>
+      </div>
+
+      <div class="field-group">
+        <label>12b. Mensagem do Cofre Enquanto Estiver Trancada</label>
+        <input id="editVaultLockedMsg" type="text" placeholder="Ex: Escrita com carinho esperando nosso 1º ano..." />
+      </div>
+
+      <button id="btnSaveSecret" class="btn-primary">Salvar Alterações na Nuvem</button>
+    </div>
+  </div>
+
+  <!-- FIREBASE SDK & LÓGICA DO APP -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      onValue
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBWtCtIwlkwVuqb0IYngsRTcUMtmd1bjhA",
+      authDomain: "dev-love-41649.firebaseapp.com",
+      databaseURL: "https://dev-love-41649-default-rtdb.firebaseio.com",
+      projectId: "dev-love-41649",
+      storageBucket: "dev-love-41649.firebasestorage.app",
+      messagingSenderId: "975230007404",
+      appId: "1:975230007404:web:45c55c5eb43a1409f00049",
+      measurementId: "G-5K48SR3TBV"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+    const provider = new GoogleAuthProvider();
+
+    const defaultData = {
+      coupleNames: "Júlia & Meu Amor",
+      pin: "2008",
+      startDate: "2026-08-20",
+      originStory: "Tudo começou naquela escada rolante, onde um único beijo mudou o rumo dos nossos dias — e desde então, cada detalhe nos seus olhos verdes virou o meu lugar favorito no mundo.",
+      spotifyUrl: "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT",
+      allowedEmails: "silvajuliasantos59@gmail.com",
+      oneYearLetter: "Feliz 1 ano, meu amor! Cada mês e cada dia ao seu lado transformaram minha vida no melhor projeto que eu já construí. Obrigada por cada sorriso, cada abraço e por ser meu porto seguro.",
+      vaultLockedMsg: "Esta carta já está escrita e guardada aqui dentro. Ela será revelada automaticamente no dia em que completarmos 1 ano juntos.",
+      memories: [
+        {
+          date: "2026-08-20",
+          title: "Nosso Primeiro Beijo",
+          img: "",
+          desc: "Na escada rolante, quando o tempo parecia ter parado só para nós dois."
+        }
+      ],
+      notes: [
+        "Você é a melhor parte da minha rotina.",
+        "Amo o brilho dos seus olhos verdes quando você sorri."
+      ],
+      challenges: [
+        { text: "Fazer uma noite de brownies caseiros juntos", done: false },
+        { text: "Assistir ao pôr do sol ouvindo nossa playlist", done: false },
+        { text: "Tirar uma foto polaroid nossa", done: false }
+      ],
+      quiz: [
+        {
+          q: "Onde aconteceu nosso primeiro beijo?",
+          options: ["No cinema", "Na escada rolante", "No parque", "Na cafeteria"],
+          answer: 1
+        },
+        {
+          q: "Qual detalhe do seu olhar sempre me encanta?",
+          options: ["Seus olhos verdes", "Seu jeito sério", "Seus óculos", "Seu olhar de sono"],
+          answer: 0
+        }
+      ]
+    };
+
+    let appData = structuredClone(defaultData);
+    let pinUnlocked = sessionStorage.getItem("devlove_unlocked") === "true";
+    let currentQuizIndex = 0;
+    const dbRef = ref(db, "devlove_data");
+
+    // Elementos DOM
+    const authScreen = document.getElementById("authScreen");
+    const mainApp = document.getElementById("mainApp");
+    const stepGoogle = document.getElementById("stepGoogle");
+    const stepPin = document.getElementById("stepPin");
+    const authError = document.getElementById("authError");
+    const pinError = document.getElementById("pinError");
+    const syncStatus = document.getElementById("syncStatus");
+
+    // Autenticação Google
+    document.getElementById("btnGoogleLogin").addEventListener("click", async () => {
+      authError.classList.add("hidden");
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        authError.textContent = "Erro ao entrar com Google: " + err.message;
+        authError.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", async () => {
+      sessionStorage.removeItem("devlove_unlocked");
+      pinUnlocked = false;
+      await signOut(auth);
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        authScreen.classList.remove("hidden");
+        mainApp.classList.add("hidden");
+        stepGoogle.classList.remove("hidden");
+        stepPin.classList.add("hidden");
+        return;
+      }
+
+      // Escuta dados do Firebase Realtime Database
+      onValue(dbRef, (snapshot) => {
+        const val = snapshot.val();
+        if (val) {
+          appData = {
+            ...structuredClone(defaultData),
+            ...val,
+            memories: val.memories || defaultData.memories,
+            notes: val.notes || defaultData.notes,
+            challenges: val.challenges || defaultData.challenges,
+            quiz: val.quiz || defaultData.quiz
+          };
+        } else {
+          set(dbRef, appData);
+        }
+
+        const allowed = (appData.allowedEmails || "")
+          .split(",")
+          .map(e => e.trim().toLowerCase())
+          .filter(Boolean);
+
+        if (allowed.length > 0 && !allowed.includes((user.email || "").toLowerCase())) {
+          authError.textContent = "Este e-mail (" + user.email + ") não tem permissão para acessar este repositório.";
+          authError.classList.remove("hidden");
+          signOut(auth);
+          return;
+        }
+
+        if (pinUnlocked) {
+          showMainApp();
+        } else {
+          stepGoogle.classList.add("hidden");
+          stepPin.classList.remove("hidden");
+        }
+        renderAll();
+      }, (error) => {
+        syncStatus.textContent = "Modo local";
+        console.warn("Firebase DB error:", error);
+      });
+    });
+
+    // Verificação do PIN
+    document.getElementById("btnVerifyPin").addEventListener("click", () => {
+      const entered = document.getElementById("pinInput").value.trim();
+      if (entered === String(appData.pin)) {
+        pinUnlocked = true;
+        sessionStorage.setItem("devlove_unlocked", "true");
+        pinError.classList.add("hidden");
+        showMainApp();
+        renderAll();
+      } else {
+        pinError.classList.remove("hidden");
+      }
+    });
+
+    function showMainApp() {
+      authScreen.classList.add("hidden");
+      mainApp.classList.remove("hidden");
+    }
+
+    // Cálculo exato de Anos, Meses e Dias
+    function calculateDetailedDuration(startDateStr) {
+      const [y, m, d] = startDateStr.split("-").map(Number);
+      const start = new Date(y, m - 1, d);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      if (today < start) {
+        return { years: 0, months: 0, days: 0, totalDays: 0, oneYearUnlocked: false, daysUntilOneYear: 365, oneYearDateStr: "" };
+      }
+
+      let years = today.getFullYear() - start.getFullYear();
+      let months = today.getMonth() - start.getMonth();
+      let days = today.getDate() - start.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonthLastDay = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+        days += prevMonthLastDay;
+      }
+
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      const oneYearDate = new Date(y + 1, m - 1, d);
+      const oneYearUnlocked = today >= oneYearDate;
+      const msPerDay = 1000 * 60 * 60 * 24;
+      const daysUntilOneYear = Math.max(0, Math.ceil((oneYearDate - today) / msPerDay));
+      const oneYearDateStr = oneYearDate.toLocaleDateString("pt-BR");
+
+      return { years, months, days, oneYearUnlocked, daysUntilOneYear, oneYearDateStr };
+    }
+
+    function updateCounter() {
+      const info = calculateDetailedDuration(appData.startDate || "2026-08-20");
+      const grid = document.getElementById("counterGrid");
+
+      if (info.years >= 1) {
+        grid.style.gridTemplateColumns = "repeat(3, 1fr)";
+        grid.innerHTML = `
+          <div class="counter-unit"><span class="counter-num">${info.years}</span><span class="counter-txt">${info.years === 1 ? "Ano" : "Anos"}</span></div>
+          <div class="counter-unit"><span class="counter-num">${info.months}</span><span class="counter-txt">${info.months === 1 ? "Mês" : "Meses"}</span></div>
+          <div class="counter-unit"><span class="counter-num">${info.days}</span><span class="counter-txt">${info.days === 1 ? "Dia" : "Dias"}</span></div>
+        `;
+      } else {
+        grid.style.gridTemplateColumns = "repeat(2, 1fr)";
+        grid.innerHTML = `
+          <div class="counter-unit"><span class="counter-num">${info.months}</span><span class="counter-txt">${info.months === 1 ? "Mês" : "Meses"}</span></div>
+          <div class="counter-unit"><span class="counter-num">${info.days}</span><span class="counter-txt">${info.days === 1 ? "Dia" : "Dias"}</span></div>
+        `;
+      }
+
+      const now = new Date();
+      document.getElementById("liveClock").textContent =
+        `${String(now.getHours()).padStart(2, "0")}h ${String(now.getMinutes()).padStart(2, "0")}m ${String(now.getSeconds()).padStart(2, "0")}s construindo nossa história`;
+    }
+
+    setInterval(updateCounter, 1000);
+
+    function formatSpotifyEmbed(url) {
+      if (!url) return "";
+      const match = url.match(/open\.spotify\.com\/(track|playlist|album)\/([a-zA-Z0-9]+)/);
+      if (!match) return `<a href="${url}" target="_blank" style="color:var(--pink); font-size:12px;">Ouvir no Spotify</a>`;
+      return `<iframe style="border-radius:12px" src="https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+    }
+
+    function renderAll() {
+      document.getElementById("coupleNamesDisplay").textContent = appData.coupleNames;
+      const [y, m, d] = (appData.startDate || "2026-08-20").split("-");
+      document.getElementById("startDateFormatted").textContent = `Juntos desde ${d}/${m}/${y}`;
+      document.getElementById("originStoryDisplay").textContent = appData.originStory;
+      document.getElementById("spotifyEmbedContainer").innerHTML = formatSpotifyEmbed(appData.spotifyUrl);
+
+      updateCounter();
+
+      // Memórias
+      const memContainer = document.getElementById("memoriesList");
+      memContainer.innerHTML = "";
+      (appData.memories || []).forEach((mem) => {
+        const div = document.createElement("div");
+        div.className = "memory-item";
+        div.innerHTML = `
+          ${mem.img ? `<img class="memory-img" src="${mem.img}" alt="${mem.title}" />` : ""}
+          <div class="memory-body">
+            <div class="memory-date">${mem.date || ""}</div>
+            <div class="memory-title">${mem.title}</div>
+            <div class="memory-desc">${mem.desc}</div>
+          </div>
+        `;
+        memContainer.appendChild(div);
+      });
+
+      // Notas
+      const notesContainer = document.getElementById("notesList");
+      notesContainer.innerHTML = "";
+      (appData.notes || []).forEach((note) => {
+        const div = document.createElement("div");
+        div.className = "note-card";
+        div.textContent = note;
+        notesContainer.appendChild(div);
+      });
+
+      // Cofre Carta de 1 Ano
+      const duration = calculateDetailedDuration(appData.startDate || "2026-08-20");
+      const vaultBadge = document.getElementById("vaultBadge");
+      const vaultContent = document.getElementById("vaultContent");
+
+      if (duration.oneYearUnlocked) {
+        vaultBadge.textContent = "🔓 Desbloqueada — 1 Ano Completo";
+        vaultContent.innerHTML = `<p style="white-space:pre-line;">${appData.oneYearLetter}</p>`;
+      } else {
+        vaultBadge.textContent = `🔒 Trancada • Faltam ${duration.daysUntilOneYear} dias`;
+        vaultContent.innerHTML = `
+          <p style="color:var(--text-muted); margin-bottom:8px;">${appData.vaultLockedMsg}</p>
+          <p style="font-size:11px; color:var(--pink);">Liberação automática em: <strong>${duration.oneYearDateStr}</strong></p>
+        `;
+      }
+
+      // Quiz
+      renderQuiz();
+
+      // Desafios
+      const chContainer = document.getElementById("challengesList");
+      chContainer.innerHTML = "";
+      (appData.challenges || []).forEach((ch, idx) => {
+        const div = document.createElement("div");
+        div.className = "challenge-item" + (ch.done ? " done" : "");
+        div.innerHTML = `<span>${ch.done ? "☑" : "☐"}</span><span>${ch.text}</span>`;
+        div.addEventListener("click", () => {
+          appData.challenges[idx].done = !appData.challenges[idx].done;
+          saveToCloud();
+        });
+        chContainer.appendChild(div);
+      });
+    }
+
+    function renderQuiz() {
+      const list = appData.quiz || [];
+      if (list.length === 0) return;
+      const item = list[currentQuizIndex % list.length];
+      document.getElementById("quizQuestion").textContent = item.q;
+      document.getElementById("quizFeedback").textContent = "";
+      const optBox = document.getElementById("quizOptions");
+      optBox.innerHTML = "";
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-option";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          if (idx === item.answer) {
+            btn.classList.add("correct");
+            document.getElementById("quizFeedback").textContent = "Acertou! Você conhece cada detalhe nosso ♥";
+          } else {
+            btn.classList.add("wrong");
+            document.getElementById("quizFeedback").textContent = "Quase! Tente outra opção.";
+          }
+        });
+        optBox.appendChild(btn);
+      });
+    }
+
+    document.getElementById("btnNextQuiz").addEventListener("click", () => {
+      currentQuizIndex++;
+      renderQuiz();
+    });
+
+    // Adicionar Nota Rápida
+    document.getElementById("btnAddNote").addEventListener("click", () => {
+      const txt = document.getElementById("newNoteInput").value.trim();
+      if (!txt) return;
+      appData.notes = [txt, ...(appData.notes || [])];
+      document.getElementById("newNoteInput").value = "";
+      saveToCloud();
+    });
+
+    // Navegação entre abas
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden"));
+        document.getElementById(target).classList.remove("hidden");
+      });
+    });
+
+    // Modo de Edição Secreto (5 cliques no coração)
+    let heartClicks = 0;
+    let heartTimer = null;
+    document.getElementById("secretHeartBtn").addEventListener("click", () => {
+      heartClicks++;
+      clearTimeout(heartTimer);
+      heartTimer = setTimeout(() => { heartClicks = 0; }, 1800);
+
+      if (heartClicks >= 5) {
+        heartClicks = 0;
+        openSecretModal();
+      }
+    });
+
+    function openSecretModal() {
+      document.getElementById("editNames").value = appData.coupleNames || "";
+      document.getElementById("editPin").value = appData.pin || "";
+      document.getElementById("editOrigin").value = appData.originStory || "";
+      document.getElementById("editSpotify").value = appData.spotifyUrl || "";
+      document.getElementById("editEmails").value = appData.allowedEmails || "";
+      document.getElementById("editStartDate").value = appData.startDate || "";
+      document.getElementById("editOneYearLetter").value = appData.oneYearLetter || "";
+      document.getElementById("editVaultLockedMsg").value = appData.vaultLockedMsg || "";
+      document.getElementById("secretModal").classList.remove("hidden");
+    }
+
+    document.getElementById("btnCloseSecret").addEventListener("click", () => {
+      document.getElementById("secretModal").classList.add("hidden");
+    });
+
+    document.getElementById("btnSaveSecret").addEventListener("click", () => {
+      appData.coupleNames = document.getElementById("editNames").value.trim() || appData.coupleNames;
+      appData.pin = document.getElementById("editPin").value.trim() || appData.pin;
+      appData.originStory = document.getElementById("editOrigin").value.trim();
+      appData.spotifyUrl = document.getElementById("editSpotify").value.trim();
+      appData.allowedEmails = document.getElementById("editEmails").value.trim();
+      appData.startDate = document.getElementById("editStartDate").value || appData.startDate;
+      appData.oneYearLetter = document.getElementById("editOneYearLetter").value;
+      appData.vaultLockedMsg = document.getElementById("editVaultLockedMsg").value.trim() || appData.vaultLockedMsg;
+
+      const mTitle = document.getElementById("newMemTitle").value.trim();
+      if (mTitle) {
+        appData.memories = [
+          {
+            title: mTitle,
+            date: document.getElementById("newMemDate").value || new Date().toISOString().slice(0, 10),
+            img: document.getElementById("newMemImg").value.trim(),
+            desc: document.getElementById("newMemDesc").value.trim()
+          },
+          ...(appData.memories || [])
+        ];
+        document.getElementById("newMemTitle").value = "";
+        document.getElementById("newMemDate").value = "";
+        document.getElementById("newMemImg").value = "";
+        document.getElementById("newMemDesc").value = "";
+      }
+
+      const newCh = document.getElementById("newChallengeInput").value.trim();
+      if (newCh) {
+        appData.challenges = [...(appData.challenges || []), { text: newCh, done: false }];
+        document.getElementById("newChallengeInput").value = "";
+      }
+
+      saveToCloud();
+      document.getElementById("secretModal").classList.add("hidden");
+    });
+
+    function saveToCloud() {
+      syncStatus.textContent = "Salvando...";
+      set(dbRef, appData)
+        .then(() => {
+          syncStatus.textContent = "Sincronizado";
+        })
+        .catch(() => {
+          syncStatus.textContent = "Erro ao salvar";
+        });
+      renderAll();
+    }
+  </script>
+</body>
+</html>
