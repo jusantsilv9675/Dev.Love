@@ -1,11 +1,9 @@
 /* Service Worker do DEV.LOVE — cache versionado para evitar telas/ícones antigos. */
-const CACHE_NAME = 'dev-love-v11';
+const CACHE_NAME = 'dev-love-v12';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './logo.png',
-  './logo39.png',
   './logo39-192.png',
   './logo39-512.png'
 ];
@@ -13,7 +11,9 @@ const APP_SHELL = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then((cache) => Promise.allSettled(
+        APP_SHELL.map((url) => cache.add(url))
+      ))
       .then(() => self.skipWaiting())
   );
 });
