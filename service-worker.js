@@ -1,17 +1,20 @@
 /* Service Worker do DEV.LOVE — cache versionado para evitar telas/ícones antigos. */
-const CACHE_NAME = 'dev-love-v13';
+const CACHE_NAME = 'dev-love-v14';
+const BASE_PATH = '/Dev.Love/';
 const APP_SHELL = [
-  './',
-  './index.html',
-  './manifest.json',
-  './logo39-192.png',
-  './logo39-512.png'
+  BASE_PATH,
+  `${BASE_PATH}index.html`,
+  `${BASE_PATH}manifest.json`,
+  `${BASE_PATH}logo39-192.png`,
+  `${BASE_PATH}logo39-512.png`
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then((cache) => Promise.all(
+        APP_SHELL.map((asset) => cache.add(asset).catch(() => null))
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -40,11 +43,13 @@ self.addEventListener('fetch', (event) => {
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put(`${BASE_PATH}index.html`, copy));
           }
           return response;
         })
-        .catch(() => caches.match('./index.html').then((cached) => cached || caches.match('./')))
+        .catch(() =>
+          caches.match(`${BASE_PATH}index.html`).then((cached) => cached || caches.match(BASE_PATH) || Response.error())
+        )
     );
     return;
   }
@@ -61,7 +66,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(request));
+        .catch(() => caches.match(request).then((fallback) => fallback || Response.error()));
     })
   );
 });
