@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "/Dev.Love/",
   "name": "DEV.LOVE",
   "short_name": "Dev.Love",
   "description": "Aplicativo web interativo DEV.LOVE com navegação por etapas, memórias, quiz e desafios.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/Dev.Love/",
+  "scope": "/Dev.Love/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#09080c",
