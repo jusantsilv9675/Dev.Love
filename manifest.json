@@ -1,7 +1,7 @@
 {
   "id": "./",
   "name": "DEV.LOVE",
-  "short_name": "DEV.LOVE",
+  "short_name": "Dev.Love",
   "description": "Aplicativo web interativo DEV.LOVE com navegação por etapas, memórias, quiz e desafios.",
   "start_url": "./",
   "scope": "./",
