@@ -2,7 +2,39 @@
   "id": "./",
   "name": "DEV.LOVE",
   "short_name": "Dev.Love",
+  "description": "Aplicativo web interativo DEV.LOVE com {
+  "id": "./index.html",
+  "name": "DEV.LOVE",
+  "short_name": "Dev.Love",
   "description": "Aplicativo web interativo DEV.LOVE com navegação por etapas, memórias, quiz e desafios.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#09080c",
+  "theme_color": "#09080c",
+  "icons": [
+    {
+      "src": "./logo39-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo39-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo39-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
+ por etapas, memórias, quiz e desafios.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
