@@ -4,7 +4,6 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>DEV.LOVE | Terminal Privado</title>
-    <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#09080c">
     <meta name="background-color" content="#09080c">
     <meta name="mobile-web-app-capable" content="yes">
@@ -2104,48 +2103,6 @@
             transform: scale(0.95);
         }
 
-        .spotify-autofill-preview {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background-color: var(--panel-alt);
-            border: 1px solid var(--pink-border);
-            border-radius: 12px;
-            padding: 10px 12px;
-            min-width: 0;
-        }
-
-        .spotify-autofill-preview img {
-            width: 58px;
-            height: 58px;
-            min-width: 58px;
-            border-radius: 9px;
-            object-fit: cover;
-            border: 1px solid var(--line);
-            display: block;
-            background-color: var(--bg);
-        }
-
-        .spotify-autofill-info {
-            flex: 1;
-            min-width: 0;
-            display: grid;
-            gap: 3px;
-        }
-
-        .spotify-autofill-info strong {
-            font-size: 12px;
-            color: var(--text);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .spotify-autofill-info small {
-            font-size: 10px;
-            color: var(--sky);
-        }
-
         .letter-box {
             background-color: var(--panel-alt);
             border: 1px solid var(--pink-border);
@@ -2246,14 +2203,6 @@
             display: grid;
             gap: 8px;
             min-width: 0;
-        }
-
-        .secret-challenge-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
         }
 
         .secret-photo-preview {
@@ -2431,6 +2380,7 @@
                 border-radius: 0 16px 16px 0;
                 padding: max(18px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom)) 14px;
                 overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
             }
             .sidebar.open {
                 transform: translateX(0);
@@ -2438,7 +2388,7 @@
             .menubtn {
                 display: inline-flex;
             }
-            .stats, .tiles {
+            .stats, .tiles, .status-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
             .rtdb-grid-2 {
@@ -2498,8 +2448,29 @@
                 padding: 14px 12px;
                 border-radius: 12px;
             }
+            .section {
+                flex-wrap: wrap;
+                align-items: flex-start;
+                gap: 4px;
+            }
+            .section small {
+                white-space: normal;
+            }
             .rtdb-card, .secret-question, .secret-challenge-box {
                 padding: 12px;
+            }
+            .rtdb-status-pill {
+                white-space: normal;
+                max-width: 100%;
+                line-height: 1.35;
+                border-radius: 12px;
+            }
+            .account-pill {
+                flex-wrap: wrap;
+            }
+            .account-pill span {
+                white-space: normal;
+                word-break: break-word;
             }
             .actions,
             .challenge-row,
@@ -2533,13 +2504,40 @@
                 width: 100%;
                 max-width: 100%;
             }
+            .memory-card img,
+            .memory-card-media-wrap,
+            .memory-card-placeholder {
+                height: 190px;
+            }
+            .memory-modal-backdrop {
+                padding: max(12px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom)) 10px;
+            }
+            .memory-modal-card {
+                max-height: 92dvh;
+            }
+            .memory-modal-media,
+            .memory-modal-media.is-portrait,
+            .memory-modal-media.is-square {
+                max-height: 52dvh;
+            }
+            .memory-modal-body {
+                padding: 14px;
+            }
             .spotify-main-row {
                 align-items: flex-start;
+                flex-wrap: wrap;
             }
             .spotify-cover-link {
                 width: 72px;
                 height: 72px;
                 min-width: 72px;
+            }
+            .spotify-track-title,
+            .spotify-track-artist {
+                white-space: normal;
+            }
+            .mobile-step-nav {
+                flex-wrap: wrap;
             }
             footer {
                 flex-direction: column;
@@ -2550,10 +2548,9 @@
 </head>
 <body>
 
-    <!-- Logotipo Oficial (logo.png com fallback SVG caso o arquivo não exista localmente) -->
+    <!-- Logotipo Oficial SVG Fallback (coração com circuitos) -->
     <template id="heart-chip-logo">
-        <img src="./logo.png" alt="DEV.LOVE Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <svg style="display:none;" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DEV.LOVE Logo">
+        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DEV.LOVE Logo">
             <defs>
                 <clipPath id="heartInnerMask">
                     <path d="M200 132 C170 86, 82 86, 68 158 C56 218, 128 282, 200 342 C272 282, 344 218, 332 158 C318 86, 230 86, 200 132 Z" />
@@ -2864,16 +2861,7 @@
     <input id="jsonImportUpload" type="file" accept="application/json,.json" hidden>
 
     <script type="module">
-        function registerServiceWorkerSafely() {
-            if (!('serviceWorker' in navigator)) return;
-            const proto = window.location.protocol;
-            if (proto !== 'https:' && proto !== 'http:') return;
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/Dev.Love/service-worker.js', { scope: '/Dev.Love/' }).catch(() => {});
-            });
-        }
-        registerServiceWorkerSafely();
-
+        // Sanitização contra XSS
         function escapeHtml(str) {
             return String(str == null ? '' : str)
                 .replace(/&/g, '&amp;')
@@ -2928,6 +2916,9 @@
         const LOCAL_SESSION_FALLBACK_KEY = 'devlove_local_session_v1';
         const LOCKOUT_STORAGE_KEY = 'devlove_passcode_lockout_v1';
         const RTDB_CONFIG_STORAGE_KEY = 'devlove_rtdb_cfg_v1';
+        const DEFAULT_RTDB_URL = 'https://dev-love-41649-default-rtdb.firebaseio.com';
+        const DEFAULT_RTDB_NODE = 'devlove_data';
+        const DEFAULT_RTDB_SECRET = 'https://console.firebase.google.com/project/dev-love-41649/database/dev-love-41649-default-rtdb/data/~2Fdevlove_data';
 
         function getDefaultPreviewStartDate() {
             const d = new Date();
@@ -2945,6 +2936,7 @@
             passcodeEnabled: true,
             passwordHint: '',
             allowedEmails: [],
+            allowedGoogleEmails: ['amor.devlove@gmail.com', 'parceiro.devlove@gmail.com'],
             inactivityMinutes: 15,
             whatsappPhone: '',
             relationshipStart: getDefaultPreviewStartDate(),
@@ -2993,31 +2985,33 @@
                 const raw = safeGetItem(RTDB_CONFIG_STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
+                    const dbUrl = String(parsed.databaseUrl || DEFAULT_RTDB_URL).trim();
+                    const nodePath = String(parsed.nodePath || DEFAULT_RTDB_NODE).trim();
                     return {
-                        databaseUrl: String(parsed.databaseUrl || '').trim(),
-                        nodePath: String(parsed.nodePath || 'devlove_data').trim(),
-                        authSecret: String(parsed.authSecret || '').trim(),
+                        databaseUrl: dbUrl,
+                        nodePath: nodePath,
+                        authSecret: String(parsed.authSecret || DEFAULT_RTDB_SECRET).trim(),
                         connected: Boolean(parsed.connected),
                         lastSyncAt: String(parsed.lastSyncAt || ''),
                         statusState: parsed.connected ? 'connected' : 'disconnected',
                         statusMessage: parsed.connected
                             ? 'HTTP 200 · Conectado ao Firebase Realtime Database'
-                            : 'Desconectado · Apenas armazenamento local ativo',
+                            : 'Pré-configurado · Clique em Conectar & Testar',
                         diagHint: parsed.connected
                             ? 'Sincronização automática ativa ao salvar configurações, memórias, áudios ou vales.'
-                            : 'Informe a Database URL do Firebase Console (ex: https://seu-projeto-default-rtdb.firebaseio.com) e clique em Conectar & Testar.'
+                            : 'URL do Firebase já configurada. Clique em "Conectar & Testar" para validar a conexão.'
                     };
                 }
             } catch (e) {}
             return {
-                databaseUrl: '',
-                nodePath: 'devlove_data',
-                authSecret: '',
-                connected: false,
+                databaseUrl: DEFAULT_RTDB_URL,
+                nodePath: DEFAULT_RTDB_NODE,
+                authSecret: DEFAULT_RTDB_SECRET,
+                connected: true,
                 lastSyncAt: '',
-                statusState: 'disconnected',
-                statusMessage: 'Desconectado · Apenas armazenamento local ativo',
-                diagHint: 'Informe a Database URL do Firebase Console (ex: https://seu-projeto-default-rtdb.firebaseio.com) e clique em Conectar & Testar.'
+                statusState: 'syncing',
+                statusMessage: 'Sincronizando com o Firebase Realtime Database...',
+                diagHint: 'Sincronização automática pré-configurada em /' + DEFAULT_RTDB_NODE + '.json.'
             };
         }
 
@@ -3131,10 +3125,15 @@
                 ? parsed.allowedEmails.map(e => String(e || '').trim().toLowerCase()).filter(Boolean)
                 : [];
 
+            const allowedGoogleList = Array.isArray(parsed && parsed.allowedGoogleEmails) && parsed.allowedGoogleEmails.length
+                ? parsed.allowedGoogleEmails.map(e => String(e || '').trim().toLowerCase()).filter(Boolean).slice(0, 2)
+                : base.allowedGoogleEmails;
+
             return {
                 ...base,
                 ...(parsed || {}),
                 allowedEmails: allowedList,
+                allowedGoogleEmails: allowedGoogleList,
                 inactivityMinutes: Math.max(1, Number((parsed && parsed.inactivityMinutes) || 15)),
                 challenges: mergedChallenges
             };
@@ -3449,10 +3448,6 @@
             return window.innerWidth <= 768;
         }
 
-        function scrollPageToTop() {
-            try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
-        }
-
         function generateVoucherCode(idx) {
             const prefix = String(idx + 1).padStart(2, '0');
             const randomDigits = Math.floor(1000 + Math.random() * 9000);
@@ -3728,26 +3723,15 @@
 
             if (page === 'Memórias.exe') {
                 return `
-                    <div class="panel">
-                        <small class="eyebrow">ARQUIVO // MEMÓRIAS.EXE</small>
-                        <h3>Registrar Nova Memória</h3>
-                        <div class="form-grid">
-                            <input id="memTitle" class="field-input" type="text" placeholder="Título da Memória (ex: Nosso jantar especial)">
-                            <input id="memDate" class="field-input" type="text" placeholder="Data (ex: 14 DEZ 2026)">
-                            <textarea id="memDesc" class="field-textarea" placeholder="Descrição — escreva o que tornou esse momento inesquecível..."></textarea>
-                            <div class="actions" style="margin-top:2px;">
-                                <button class="btn" type="button" id="pickPhotoBtn">Adicionar Fotos</button>
-                                <button class="btn primary" type="button" id="addMemBtn">+ Salvar Memória</button>
-                            </div>
-                            <small id="selectedPhotoLabel" style="color:var(--sky);font-size:10px;">Nenhuma foto selecionada (você pode escolher 1 ou várias)</small>
-                            <div id="selectedPhotosPreview" class="selected-photos-strip hidden"></div>
-                        </div>
-                    </div>
-
                     <div class="section">
                         <h3>Galeria de Memórias</h3>
                         <small>${APP_STATE.memories.length} REGISTRO(S) · TOQUE PARA ABRIR</small>
                     </div>
+                    ${APP_STATE.memories.length === 0 ? `
+                        <div class="panel">
+                            <p>Nenhuma memória registrada ainda.</p>
+                        </div>
+                    ` : `
                     <div class="memory-grid">
                         ${APP_STATE.memories.map((m, idx) => {
                             const imgs = getMemoryImages(m);
@@ -3770,13 +3754,13 @@
                                     <p>${escapeHtml(m.desc)}</p>
                                     <div class="memory-body-actions">
                                         <span style="font-size:10px;color:var(--pink-soft);font-weight:700;">${imgs.length > 1 ? `Abrir (${imgs.length} fotos) ↗` : 'Abrir memória ↗'}</span>
-                                        <button type="button" class="btn danger" style="padding:6px 11px;font-size:10px;min-height:36px;width:auto;" data-remove-mem="${idx}">Remover</button>
                                     </div>
                                 </div>
                             </div>
                         `;
                         }).join('')}
                     </div>
+                    `}
 
                     <div id="memoryDetailModal" class="memory-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="memoryModalTitle">
                         <div class="memory-modal-card">
@@ -3961,26 +3945,15 @@
 
             if (page === 'Central de Áudio') {
                 return `
-                    <div class="panel">
-                        <small class="eyebrow">TRILHA SONORA // SPOTIFY</small>
-                        <h3>Adicionar Música ao Player</h3>
-                        <div class="form-grid">
-                            <input id="audTitle" class="field-input" type="text" placeholder="Nome da música (ex: Te Dar)">
-                            <input id="audArtist" class="field-input" type="text" placeholder="Artista (ex: Ashira)">
-                            <input id="audSpotify" class="field-input" type="url" placeholder="Link do Spotify (https://open.spotify.com/track/...)">
-                            <input id="audCover" class="field-input" type="url" placeholder="URL da capa (opcional, https://...)">
-                            <textarea id="audNote" class="field-textarea" placeholder="Dedicatória ou motivo pelo qual essa música lembra nós dois..."></textarea>
-                            <div class="actions" style="margin-top:2px;">
-                                <button class="btn primary" type="button" id="addAudioBtn">+ Adicionar ao Player</button>
-                            </div>
-                        </div>
-                    </div>
-
                     <div class="section">
                         <h3>Músicas Salvas</h3>
                         <small>${APP_STATE.audios.length} FAIXA(S)</small>
                     </div>
-                    ${APP_STATE.audios.map((a, idx) => {
+                    ${APP_STATE.audios.length === 0 ? `
+                        <div class="panel">
+                            <p>Nenhuma música adicionada ainda.</p>
+                        </div>
+                    ` : APP_STATE.audios.map((a) => {
                         const safeLink = normalizeSpotifyUrl(a.spotifyUrl);
                         const safeCover = sanitizeImageUrl(a.coverUrl || '');
                         return `
@@ -3990,7 +3963,6 @@
                                         <span>● SPOTIFY</span>
                                         <span class="spotify-eq" aria-hidden="true"><i></i><i></i><i></i></span>
                                     </span>
-                                    <button type="button" class="btn danger" style="padding:5px 10px;min-height:32px;font-size:10px;width:auto;" data-remove-audio="${idx}">Remover</button>
                                 </div>
                                 <div class="spotify-main-row">
                                     <a class="spotify-cover-link" href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${escapeHtml(a.title)} no Spotify">
@@ -4029,7 +4001,7 @@
 
                 return `
                     <div class="panel">
-                        <small class="eyebrow">CONFIGURAÇÃO // IDENTIDADE E RELACIONAMENTO</small>
+                        <small class="eyebrow">CONFIGURAÇÃO // IDENTIDADE, ACESSO E TEXTOS</small>
                         <h3>Configurações Gerais do DEV.LOVE</h3>
                         <div class="form-grid">
                             <label for="cfgOwnerName">NOME DO DESENVOLVEDOR / PARCEIRO</label>
@@ -4044,6 +4016,12 @@
                             <label for="cfgInactivity">BLOQUEIO AUTOMÁTICO POR INATIVIDADE (MINUTOS)</label>
                             <input id="cfgInactivity" class="field-input" type="number" min="1" max="240" value="${escapeHtml(String(APP_CONFIG.inactivityMinutes || 15))}">
 
+                            <label for="cfgAllowedEmails">E-MAILS AUTORIZADOS (SEPARADOS POR VÍRGULA — VAZIO LIBERA TODOS)</label>
+                            <input id="cfgAllowedEmails" class="field-input" type="text" value="${escapeHtml((APP_CONFIG.allowedEmails || []).join(', '))}" placeholder="ex: amor@gmail.com, outro@gmail.com">
+
+                            <label for="cfgAllowedGoogleEmails">2 CONTAS GOOGLE LIBERADAS (SEPARADAS POR VÍRGULA — MÁXIMO 2)</label>
+                            <input id="cfgAllowedGoogleEmails" class="field-input" type="text" value="${escapeHtml((APP_CONFIG.allowedGoogleEmails || []).slice(0, 2).join(', '))}" placeholder="conta1@gmail.com, conta2@gmail.com">
+
                             <label for="cfgWelcome">MENSAGEM DE BOAS-VINDAS</label>
                             <textarea id="cfgWelcome" class="field-textarea">${escapeHtml(APP_CONFIG.welcome)}</textarea>
 
@@ -4056,8 +4034,14 @@
                             <label for="cfgAdmiration">MOTIVOS DE ADMIRAÇÃO (UM POR LINHA)</label>
                             <textarea id="cfgAdmiration" class="field-textarea">${escapeHtml(APP_CONFIG.admiration)}</textarea>
 
+                            <label for="cfgLockedLetterNote">MENSAGEM DA CARTA TRANCADA (ANTES DE 1 ANO)</label>
+                            <textarea id="cfgLockedLetterNote" class="field-textarea">${escapeHtml(APP_CONFIG.lockedLetterNote || '')}</textarea>
+
                             <label for="cfgFinalLetter">CARTA DO 1º ANO</label>
                             <textarea id="cfgFinalLetter" class="field-textarea">${escapeHtml(APP_CONFIG.finalLetter)}</textarea>
+
+                            <label for="cfgPasswordHint">DICA DA CHAVE DE ACESSO (EXIBIDA NA TELA DE BLOQUEIO)</label>
+                            <input id="cfgPasswordHint" class="field-input" type="text" value="${escapeHtml(APP_CONFIG.passwordHint || '')}" placeholder="Ex: Nossa data especial (DDMM)">
 
                             <label for="cfgNewPasscode">NOVA CHAVE NUMÉRICA (DEIXE EM BRANCO PARA MANTER A ATUAL)</label>
                             <input id="cfgNewPasscode" class="field-input" type="password" placeholder="Ex: 1907">
@@ -4072,6 +4056,99 @@
                                 <button type="button" class="btn" id="exportJsonBtn">Exportar Backup JSON</button>
                                 <button type="button" class="btn" id="importJsonBtn">Importar Backup JSON</button>
                             </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <small class="eyebrow">EDITOR // DESAFIOS &amp; VALES</small>
+                        <h3>Gerenciar Desafios de "Desbloquear Meu Coração"</h3>
+                        <div class="secret-grid" style="margin-top:12px;">
+                            ${APP_CONFIG.challenges.map((ch, idx) => `
+                                <div class="secret-question">
+                                    <div class="secret-challenge-head">
+                                        <small class="eyebrow">DESAFIO #0${idx + 1}</small>
+                                        <button type="button" class="btn danger" style="padding:5px 10px;min-height:32px;font-size:10px;width:auto;" data-remove-challenge="${idx}">Remover</button>
+                                    </div>
+                                    <div class="form-grid" style="margin-top:8px;margin-bottom:0;">
+                                        <label>TÍTULO DO DESAFIO</label>
+                                        <input class="field-input" type="text" data-ch-field="title" data-ch-idx="${idx}" value="${escapeHtml(ch.title)}">
+
+                                        <label>PERGUNTA</label>
+                                        <input class="field-input" type="text" data-ch-field="question" data-ch-idx="${idx}" value="${escapeHtml(ch.question)}">
+
+                                        <label>PLACEHOLDER DO CAMPO DE RESPOSTA</label>
+                                        <input class="field-input" type="text" data-ch-field="placeholder" data-ch-idx="${idx}" value="${escapeHtml(ch.placeholder || '')}">
+
+                                        <label>PRÊMIO DO VALE</label>
+                                        <input class="field-input" type="text" data-ch-field="voucherPrize" data-ch-idx="${idx}" value="${escapeHtml(ch.voucherPrize || '')}">
+
+                                        <label>CARTA SECRETA DESBLOQUEADA</label>
+                                        <textarea class="field-textarea" data-ch-field="letter" data-ch-idx="${idx}">${escapeHtml(ch.letter || '')}</textarea>
+
+                                        <label>FOTO DO DESAFIO (OPCIONAL — URL HTTPS OU UPLOAD)</label>
+                                        <input class="field-input" type="url" data-ch-field="photo" data-ch-idx="${idx}" value="${escapeHtml(ch.photo && !ch.photo.startsWith('data:') ? ch.photo : '')}" placeholder="https://...">
+                                        ${ch.photo ? `<img class="secret-photo-preview" src="${ch.photo}" alt="${escapeHtml(ch.title)}">` : ''}
+                                        <div class="actions" style="margin-top:2px;">
+                                            <label class="btn" style="cursor:pointer;margin:0;width:auto;">
+                                                Enviar Foto
+                                                <input type="file" accept="image/*" hidden data-upload-ch-photo="${idx}">
+                                            </label>
+                                            ${ch.photo ? `<button type="button" class="btn danger" style="width:auto;" data-clear-ch-photo="${idx}">Remover Foto</button>` : ''}
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="actions" style="margin-top:12px;">
+                            <button type="button" class="btn" id="addChallengeBtn">+ Adicionar Novo Desafio</button>
+                            <button type="button" class="btn primary" id="saveChallengesBtn">Salvar Desafios ♥</button>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <small class="eyebrow">EDITOR // MEMÓRIAS.EXE</small>
+                        <h3>Gerenciar Memórias</h3>
+                        <div class="form-grid" style="margin-top:10px;">
+                            <input id="memTitle" class="field-input" type="text" placeholder="Título da Memória (ex: Nosso jantar especial)">
+                            <input id="memDate" class="field-input" type="text" placeholder="Data (ex: 14 DEZ 2026)">
+                            <textarea id="memDesc" class="field-textarea" placeholder="Descrição — escreva o que tornou esse momento inesquecível..."></textarea>
+                            <div class="actions" style="margin-top:2px;">
+                                <button class="btn" type="button" id="pickPhotoBtn">Adicionar Fotos</button>
+                                <button class="btn primary" type="button" id="addMemBtn">+ Salvar Memória</button>
+                            </div>
+                            <small id="selectedPhotoLabel" style="color:var(--sky);font-size:10px;">Nenhuma foto selecionada (você pode escolher 1 ou várias)</small>
+                            <div id="selectedPhotosPreview" class="selected-photos-strip hidden"></div>
+                        </div>
+                        <div style="display:grid;gap:8px;margin-top:14px;">
+                            ${APP_STATE.memories.map((m, idx) => `
+                                <div class="account-pill" style="margin-bottom:0;">
+                                    <span><strong>${escapeHtml(m.title)}</strong> · ${escapeHtml(m.date || 'MEMÓRIA')} (${getMemoryImages(m).length} foto(s))</span>
+                                    <button type="button" data-remove-mem="${idx}">Remover</button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <small class="eyebrow">EDITOR // CENTRAL DE ÁUDIO</small>
+                        <h3>Gerenciar Músicas (Spotify)</h3>
+                        <div class="form-grid" style="margin-top:10px;">
+                            <input id="audTitle" class="field-input" type="text" placeholder="Nome da música (ex: Te Dar)">
+                            <input id="audArtist" class="field-input" type="text" placeholder="Artista (ex: Ashira)">
+                            <input id="audSpotify" class="field-input" type="url" placeholder="Link do Spotify (https://open.spotify.com/track/...)">
+                            <input id="audCover" class="field-input" type="url" placeholder="URL da capa (opcional, https://...)">
+                            <textarea id="audNote" class="field-textarea" placeholder="Dedicatória ou motivo pelo qual essa música lembra nós dois..."></textarea>
+                            <div class="actions" style="margin-top:2px;">
+                                <button class="btn primary" type="button" id="addAudioBtn">+ Adicionar ao Player</button>
+                            </div>
+                        </div>
+                        <div style="display:grid;gap:8px;margin-top:14px;">
+                            ${APP_STATE.audios.map((a, idx) => `
+                                <div class="account-pill" style="margin-bottom:0;">
+                                    <span><strong>${escapeHtml(a.title)}</strong> · ${escapeHtml(a.artist)}</span>
+                                    <button type="button" data-remove-audio="${idx}">Remover</button>
+                                </div>
+                            `).join('')}
                         </div>
                     </div>
 
@@ -4164,6 +4241,19 @@
             APP_CONFIG = await ensurePasscodeHash(APP_CONFIG);
             updateSidebarCloudIndicator(APP_STATE.rtdb);
 
+            // Sincronização inicial automática com o Firebase RTDB pré-configurado
+            if (APP_STATE.rtdb && APP_STATE.rtdb.databaseUrl) {
+                pullAllDataFromRtdb(true, false).then((ok) => {
+                    if (ok) {
+                        APP_CONFIG = APP_CONFIG || DEFAULT_CONFIG;
+                        syncLoginUI();
+                        if (currentScreen === 'dashboard') {
+                            renderPage(currentDashboardPage, { skipHistory: true });
+                        }
+                    }
+                });
+            }
+
             const logoTemplate = document.getElementById('heart-chip-logo');
             document.querySelectorAll('[data-logo-slot]').forEach(slot => {
                 if (logoTemplate) {
@@ -4229,7 +4319,6 @@
             let authMode = 'signin';
             let currentScreen = 'boot';
             let currentDashboardPage = 'Visão Geral';
-            let currentUserAccount = null;
             let inactivityTimer = null;
             let lockoutCountdownTimer = null;
 
@@ -4357,7 +4446,6 @@
             }
 
             function updateConnectedAccountUI(userObj) {
-                currentUserAccount = userObj;
                 if (userObj) {
                     const label = userObj.displayName
                         ? userObj.displayName + (userObj.email ? ' (' + userObj.email + ')' : '')
@@ -4651,17 +4739,87 @@
 
             if (googleLoginBtn) {
                 googleLoginBtn.addEventListener('click', () => {
-                    const demoEmail = 'amor.devlove@gmail.com';
-                    if (!isEmailAuthorized(demoEmail)) {
-                        setAuthFeedback('A conta Google não está na lista de e-mails autorizados.');
+                    const allowedGoogle = (Array.isArray(APP_CONFIG.allowedGoogleEmails) ? APP_CONFIG.allowedGoogleEmails : [])
+                        .map(e => String(e || '').trim().toLowerCase())
+                        .filter(Boolean)
+                        .slice(0, 2);
+
+                    if (!allowedGoogle.length) {
+                        setAuthFeedback('Nenhuma conta Google está liberada no momento.');
                         return;
                     }
-                    const userObj = { email: demoEmail, displayName: 'Conta Google', emailVerified: true };
-                    safeSetItem(LOCAL_SESSION_FALLBACK_KEY, JSON.stringify(userObj));
-                    updateConnectedAccountUI(userObj);
-                    syncLoginUI();
-                    showScreen('passcode');
-                    showToast('Conectado com Google! Digite a chave de acesso ♥');
+
+                    // Remove modal anterior se existir
+                    const oldModal = document.getElementById('googleAccountPickerModal');
+                    if (oldModal) oldModal.remove();
+
+                    const modal = document.createElement('div');
+                    modal.id = 'googleAccountPickerModal';
+                    modal.className = 'memory-modal-backdrop';
+                    modal.innerHTML = `
+                        <div class="memory-modal-card" style="max-width:420px;">
+                            <div class="memory-modal-body" style="padding:20px;">
+                                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                                    <small class="eyebrow">ENTRAR COM GOOGLE</small>
+                                    <button type="button" id="closeGooglePickerBtn" class="btn" style="padding:4px 10px;min-height:32px;width:auto;">✕</button>
+                                </div>
+                                <h3 style="margin:2px 0 4px;">Escolha uma conta Google</h3>
+                                <p style="margin:0 0 10px;font-size:11px;color:var(--muted);">Apenas as <strong>2 contas Google autorizadas</strong> têm permissão para entrar.</p>
+                                <div style="display:grid;gap:8px;">
+                                    ${allowedGoogle.map((gEmail, i) => `
+                                        <button type="button" class="google-btn" data-pick-google-email="${escapeHtml(gEmail)}" style="justify-content:flex-start;">
+                                            <span style="width:28px;height:28px;border-radius:50%;background:var(--navy);border:1px solid var(--sky);display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">G${i + 1}</span>
+                                            <span style="overflow:hidden;text-overflow:ellipsis;">${escapeHtml(gEmail)}</span>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                                <div class="auth-divider" style="margin:12px 0;">OU TESTAR OUTRO E-MAIL</div>
+                                <form id="googleCustomEmailForm" style="display:grid;gap:8px;">
+                                    <input id="googleCustomEmailInput" class="field-input" type="email" placeholder="outraconta@gmail.com" required>
+                                    <button type="submit" class="btn primary" style="width:100%;">Continuar com este Google</button>
+                                </form>
+                                <small id="googlePickerError" style="color:var(--pink-soft);font-size:11px;min-height:16px;"></small>
+                            </div>
+                        </div>
+                    `;
+                    document.body.appendChild(modal);
+
+                    const closePicker = () => modal.remove();
+                    const errEl = modal.querySelector('#googlePickerError');
+
+                    const tryGoogleSignIn = (rawEmail) => {
+                        const chosenEmail = String(rawEmail || '').trim().toLowerCase();
+                        if (!allowedGoogle.includes(chosenEmail)) {
+                            if (errEl) errEl.textContent = 'Acesso negado: esta conta Google não está entre as 2 liberadas.';
+                            showToast('Conta Google não autorizada.');
+                            return;
+                        }
+                        closePicker();
+                        const userObj = {
+                            email: chosenEmail,
+                            displayName: chosenEmail.split('@')[0],
+                            provider: 'google',
+                            emailVerified: true
+                        };
+                        safeSetItem(LOCAL_SESSION_FALLBACK_KEY, JSON.stringify(userObj));
+                        updateConnectedAccountUI(userObj);
+                        syncLoginUI();
+                        showScreen('passcode');
+                        showToast('Conectado com Google (' + chosenEmail + ') ♥');
+                    };
+
+                    modal.querySelector('#closeGooglePickerBtn').addEventListener('click', closePicker);
+                    modal.addEventListener('click', (e) => {
+                        if (e.target === modal) closePicker();
+                    });
+                    modal.querySelectorAll('[data-pick-google-email]').forEach(btn => {
+                        btn.addEventListener('click', () => tryGoogleSignIn(btn.dataset.pickGoogleEmail));
+                    });
+                    modal.querySelector('#googleCustomEmailForm').addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const input = modal.querySelector('#googleCustomEmailInput');
+                        tryGoogleSignIn(input ? input.value : '');
+                    });
                 });
             }
 
@@ -5047,6 +5205,182 @@
                     const resetVouchersBtn = document.getElementById('resetVouchersBtn');
                     const resetDefaultsBtn = document.getElementById('resetAllDefaultsBtn');
 
+                    // Editor de Desafios
+                    const addChallengeBtn = document.getElementById('addChallengeBtn');
+                    const saveChallengesBtn = document.getElementById('saveChallengesBtn');
+
+                    if (addChallengeBtn) {
+                        addChallengeBtn.addEventListener('click', () => {
+                            const nextId = Date.now();
+                            const num = APP_CONFIG.challenges.length + 1;
+                            APP_CONFIG.challenges.push({
+                                id: nextId,
+                                title: 'Desafio #0' + num + ' — Novo Desafio',
+                                question: 'Escreva a pergunta do desafio aqui...',
+                                placeholder: 'Escreva livremente o que você quiser...',
+                                photo: '',
+                                letter: 'Escreva a carta secreta desbloqueada aqui... ♥',
+                                voucherPrize: 'Vale um desejo especial'
+                            });
+                            saveConfig(APP_CONFIG);
+                            renderPage('Modo de Edição Secreto');
+                            showToast('Novo desafio adicionado! Edite e clique em Salvar Desafios.');
+                        });
+                    }
+
+                    content.querySelectorAll('[data-remove-challenge]').forEach(btn => {
+                        btn.addEventListener('click', async () => {
+                            const idx = Number(btn.dataset.removeChallenge);
+                            APP_CONFIG.challenges.splice(idx, 1);
+                            saveConfig(APP_CONFIG);
+                            await pushAllDataToRtdb(true);
+                            renderPage('Modo de Edição Secreto');
+                            showToast('Desafio removido.');
+                        });
+                    });
+
+                    content.querySelectorAll('[data-upload-ch-photo]').forEach(inputEl => {
+                        inputEl.addEventListener('change', (e) => {
+                            const idx = Number(inputEl.dataset.uploadChPhoto);
+                            const file = e.target.files && e.target.files[0];
+                            if (!file || !APP_CONFIG.challenges[idx]) return;
+                            compressImageFile(file, 900, 0.82, async (dataUrl) => {
+                                const clean = sanitizeImageUrl(dataUrl);
+                                if (clean) {
+                                    APP_CONFIG.challenges[idx].photo = clean;
+                                    saveConfig(APP_CONFIG);
+                                    await pushAllDataToRtdb(true);
+                                    renderPage('Modo de Edição Secreto');
+                                    showToast('Foto do desafio atualizada ♥');
+                                }
+                            });
+                        });
+                    });
+
+                    content.querySelectorAll('[data-clear-ch-photo]').forEach(btn => {
+                        btn.addEventListener('click', async () => {
+                            const idx = Number(btn.dataset.clearChPhoto);
+                            if (APP_CONFIG.challenges[idx]) {
+                                APP_CONFIG.challenges[idx].photo = '';
+                                saveConfig(APP_CONFIG);
+                                await pushAllDataToRtdb(true);
+                                renderPage('Modo de Edição Secreto');
+                                showToast('Foto do desafio removida.');
+                            }
+                        });
+                    });
+
+                    if (saveChallengesBtn) {
+                        saveChallengesBtn.addEventListener('click', async () => {
+                            content.querySelectorAll('[data-ch-field]').forEach(el => {
+                                const idx = Number(el.dataset.chIdx);
+                                const field = el.dataset.chField;
+                                if (!APP_CONFIG.challenges[idx]) return;
+                                if (field === 'photo') {
+                                    const val = el.value.trim();
+                                    if (val) APP_CONFIG.challenges[idx].photo = sanitizeImageUrl(val);
+                                } else {
+                                    APP_CONFIG.challenges[idx][field] = el.value;
+                                }
+                            });
+                            saveConfig(APP_CONFIG);
+                            await pushAllDataToRtdb(true);
+                            renderPage('Modo de Edição Secreto');
+                            showToast('Desafios & vales salvos com sucesso ♥');
+                        });
+                    }
+
+                    // Editor de Memórias (movido para o Modo Secreto)
+                    const pickPhotoBtn = document.getElementById('pickPhotoBtn');
+                    const addMemBtn = document.getElementById('addMemBtn');
+                    renderPendingPhotosUI();
+
+                    if (pickPhotoBtn && photoUpload) {
+                        pickPhotoBtn.addEventListener('click', () => photoUpload.click());
+                    }
+                    if (addMemBtn) {
+                        addMemBtn.addEventListener('click', async () => {
+                            const titleEl = document.getElementById('memTitle');
+                            const dateEl = document.getElementById('memDate');
+                            const descEl = document.getElementById('memDesc');
+                            const title = titleEl ? titleEl.value.trim() : '';
+                            if (!title) {
+                                showToast('Dê um título para a memória ♥');
+                                return;
+                            }
+                            const savedImages = [...pendingPhotosData];
+                            APP_STATE.memories.unshift(normalizeMemoryItem({
+                                title,
+                                date: dateEl && dateEl.value.trim() ? dateEl.value.trim().toUpperCase() : 'HOJE',
+                                desc: descEl && descEl.value.trim() ? descEl.value.trim() : 'Mais um momento guardado no DEV.LOVE.',
+                                img: savedImages[0] || '',
+                                images: savedImages
+                            }));
+                            saveMemories(APP_STATE.memories);
+                            await pushAllDataToRtdb(true);
+                            pendingPhotosData = [];
+                            renderPage('Modo de Edição Secreto');
+                            showToast('Memória salva em Memórias.exe ♥');
+                        });
+                    }
+                    content.querySelectorAll('[data-remove-mem]').forEach(btn => {
+                        btn.addEventListener('click', async () => {
+                            const idx = Number(btn.dataset.removeMem);
+                            APP_STATE.memories.splice(idx, 1);
+                            saveMemories(APP_STATE.memories);
+                            await pushAllDataToRtdb(true);
+                            renderPage('Modo de Edição Secreto');
+                            showToast('Memória removida.');
+                        });
+                    });
+
+                    // Editor de Áudios (movido para o Modo Secreto)
+                    const addAudioBtn = document.getElementById('addAudioBtn');
+                    if (addAudioBtn) {
+                        addAudioBtn.addEventListener('click', async () => {
+                            const titleEl = document.getElementById('audTitle');
+                            const artistEl = document.getElementById('audArtist');
+                            const spotifyEl = document.getElementById('audSpotify');
+                            const coverEl = document.getElementById('audCover');
+                            const noteEl = document.getElementById('audNote');
+
+                            const title = titleEl ? titleEl.value.trim() : '';
+                            const artist = artistEl ? artistEl.value.trim() : '';
+                            const rawSpotify = spotifyEl ? spotifyEl.value.trim() : '';
+
+                            if (!title) {
+                                showToast('Digite o nome da música ♥');
+                                return;
+                            }
+                            if (rawSpotify && !isValidSpotifyLink(rawSpotify)) {
+                                showToast('Informe um link válido do Spotify.');
+                                return;
+                            }
+
+                            APP_STATE.audios.unshift({
+                                title,
+                                artist: artist || 'Artista Especial',
+                                spotifyUrl: normalizeSpotifyUrl(rawSpotify),
+                                coverUrl: sanitizeImageUrl(coverEl ? coverEl.value.trim() : ''),
+                                note: noteEl ? noteEl.value.trim() : ''
+                            });
+                            saveAudios(APP_STATE.audios);
+                            await pushAllDataToRtdb(true);
+                            renderPage('Modo de Edição Secreto');
+                            showToast('Música adicionada à Central de Áudio ♥');
+                        });
+                    }
+                    content.querySelectorAll('[data-remove-audio]').forEach(btn => {
+                        btn.addEventListener('click', async () => {
+                            const idx = Number(btn.dataset.removeAudio);
+                            APP_STATE.audios.splice(idx, 1);
+                            saveAudios(APP_STATE.audios);
+                            await pushAllDataToRtdb(true);
+                            renderPage('Modo de Edição Secreto');
+                            showToast('Música removida.');
+                        });
+                    });
+
                     function readRtdbInputsIntoState() {
                         const urlEl = document.getElementById('rtdbDatabaseUrl');
                         const nodeEl = document.getElementById('rtdbNodePath');
@@ -5063,11 +5397,15 @@
                             const startEl = document.getElementById('cfgStartDate');
                             const waEl = document.getElementById('cfgWhatsapp');
                             const inactEl = document.getElementById('cfgInactivity');
+                            const allowedEl = document.getElementById('cfgAllowedEmails');
+                            const allowedGoogleEl = document.getElementById('cfgAllowedGoogleEmails');
                             const welcomeEl = document.getElementById('cfgWelcome');
                             const bioEl = document.getElementById('cfgBio');
                             const skillsEl = document.getElementById('cfgSkills');
                             const admEl = document.getElementById('cfgAdmiration');
+                            const lockedNoteEl = document.getElementById('cfgLockedLetterNote');
                             const letterEl = document.getElementById('cfgFinalLetter');
+                            const hintEl = document.getElementById('cfgPasswordHint');
                             const newPassEl = document.getElementById('cfgNewPasscode');
                             const passEnabledEl = document.getElementById('cfgPasscodeEnabled');
 
@@ -5075,13 +5413,21 @@
                             if (startEl && startEl.value) APP_CONFIG.relationshipStart = startEl.value;
                             APP_CONFIG.whatsappPhone = waEl ? waEl.value.replace(/\D/g, '') : '';
                             APP_CONFIG.inactivityMinutes = Math.max(1, Number(inactEl && inactEl.value) || 15);
+                            APP_CONFIG.allowedEmails = allowedEl
+                                ? allowedEl.value.split(',').map(e => e.trim().toLowerCase()).filter(Boolean)
+                                : [];
+                            APP_CONFIG.allowedGoogleEmails = allowedGoogleEl
+                                ? allowedGoogleEl.value.split(',').map(e => e.trim().toLowerCase()).filter(Boolean).slice(0, 2)
+                                : [];
                             APP_CONFIG.welcome = (welcomeEl && welcomeEl.value) || DEFAULT_CONFIG.welcome;
                             APP_CONFIG.bio = (bioEl && bioEl.value) || DEFAULT_CONFIG.bio;
                             APP_CONFIG.skills = skillsEl
                                 ? skillsEl.value.split(',').map(s => s.trim()).filter(Boolean)
                                 : DEFAULT_CONFIG.skills;
                             APP_CONFIG.admiration = (admEl && admEl.value) || DEFAULT_CONFIG.admiration;
+                            APP_CONFIG.lockedLetterNote = (lockedNoteEl && lockedNoteEl.value) || DEFAULT_CONFIG.lockedLetterNote;
                             APP_CONFIG.finalLetter = (letterEl && letterEl.value) || DEFAULT_CONFIG.finalLetter;
+                            APP_CONFIG.passwordHint = hintEl ? hintEl.value.trim() : '';
                             APP_CONFIG.passcodeEnabled = passEnabledEl ? Boolean(passEnabledEl.checked) : true;
 
                             if (newPassEl && newPassEl.value.trim()) {
@@ -5195,50 +5541,6 @@
                 }
 
                 if (page === 'Memórias.exe') {
-                    const pickPhotoBtn = document.getElementById('pickPhotoBtn');
-                    const addMemBtn = document.getElementById('addMemBtn');
-                    renderPendingPhotosUI();
-
-                    if (pickPhotoBtn && photoUpload) {
-                        pickPhotoBtn.addEventListener('click', () => photoUpload.click());
-                    }
-                    if (addMemBtn) {
-                        addMemBtn.addEventListener('click', async () => {
-                            const titleEl = document.getElementById('memTitle');
-                            const dateEl = document.getElementById('memDate');
-                            const descEl = document.getElementById('memDesc');
-                            const title = titleEl ? titleEl.value.trim() : '';
-                            if (!title) {
-                                showToast('Dê um título para a memória ♥');
-                                return;
-                            }
-                            const savedImages = [...pendingPhotosData];
-                            APP_STATE.memories.unshift(normalizeMemoryItem({
-                                title,
-                                date: dateEl && dateEl.value.trim() ? dateEl.value.trim().toUpperCase() : 'HOJE',
-                                desc: descEl && descEl.value.trim() ? descEl.value.trim() : 'Mais um momento guardado no DEV.LOVE.',
-                                img: savedImages[0] || '',
-                                images: savedImages
-                            }));
-                            saveMemories(APP_STATE.memories);
-                            await pushAllDataToRtdb(true);
-                            pendingPhotosData = [];
-                            renderPage('Memórias.exe');
-                            showToast('Memória salva em Memórias.exe ♥');
-                        });
-                    }
-                    content.querySelectorAll('[data-remove-mem]').forEach(btn => {
-                        btn.addEventListener('click', async (e) => {
-                            e.stopPropagation();
-                            const idx = Number(btn.dataset.removeMem);
-                            APP_STATE.memories.splice(idx, 1);
-                            saveMemories(APP_STATE.memories);
-                            await pushAllDataToRtdb(true);
-                            renderPage('Memórias.exe');
-                            showToast('Memória removida.');
-                        });
-                    });
-
                     const memModal = document.getElementById('memoryDetailModal');
                     const memModalCard = memModal ? memModal.querySelector('.memory-modal-card') : null;
                     const memModalMedia = memModal ? memModal.querySelector('.memory-modal-media') : null;
